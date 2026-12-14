@@ -1,6 +1,6 @@
 cask "wispr-blow" do
-  version "0.1.0"
-  sha256 "3d6d90687e86233f2c7aa19420fe3c3b99e629612f06062905c2d4c98212bf3e"
+  version "0.1.1"
+  sha256 "c989be271423d9cc9d5ec3d488a2b24a198b213d54f4203b8488635aaca2c547"
 
   url "https://github.com/vinayskanse/homebrew-tap/releases/download/wispr-blow-v#{version}/WisprBlow.dmg"
   name "Wispr Blow"
