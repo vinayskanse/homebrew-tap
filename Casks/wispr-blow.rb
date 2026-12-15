@@ -13,6 +13,11 @@ cask "wispr-blow" do
 
   app "Wispr Blow.app"
 
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args: ["-dr", "com.apple.quarantine", "{{appdir}}/Wispr Blow.app"]
+  end
+
   zap trash: [
     "~/Library/Application Support/com.wisprblow.app",
     "~/Library/Caches/com.wisprblow.app",
@@ -21,7 +26,8 @@ cask "wispr-blow" do
   ]
 
   caveats <<~EOS
-    Wispr Blow is not notarised by Apple. Open it once, click Done, then go to
-    System Settings > Privacy & Security and click "Open Anyway".
+    Wispr Blow is not notarised by Apple. This cask removes the quarantine
+    flag from Wispr Blow.app, so macOS does not run its Gatekeeper check on it.
+    No other app is affected.
   EOS
 end
